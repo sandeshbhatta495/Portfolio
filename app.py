@@ -1,24 +1,84 @@
-from flask import Flask, request, jsonify, send_file, render_template, url_for
-from flask_cors import CORS
-from flask_mail import Mail, Message
+# from flask import Flask, request, jsonify, send_file, render_template, url_for
+# from flask_cors import CORS
+# from flask_mail import Mail, Message
+# import os
+# from datetime import datetime
+# from backend.database import Database
+
+# app = Flask(__name__)
+# CORS(app)
+
+# # Configuration
+# app.config['SECRET_KEY'] = 'your-secret-key-here-change-in-production'
+# app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+# app.config['MAIL_PORT'] = 587
+# app.config['MAIL_USE_TLS'] = True
+# app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
+# app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
+# app.config['MAIL_DEFAULT_SENDER'] = os.getenv("MAIL_DEFAULT_SENDER")
+
+# mail = Mail(app)
+# db = Database()
 import os
+import re
+import json
+import requests
 from datetime import datetime
+from dotenv import load_dotenv
+from flask import Flask, request, jsonify, send_file, render_template
+from flask_cors import CORS
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from werkzeug.middleware.proxy_fix import ProxyFix
 from backend.database import Database
 
+load_dotenv()
+
 app = Flask(__name__)
-CORS(app)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # real visitor IP on Render
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-only-change-me')
 
-# Configuration
-app.config['SECRET_KEY'] = 'your-secret-key-here-change-in-production'
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
-app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
-app.config['MAIL_DEFAULT_SENDER'] = os.getenv("MAIL_DEFAULT_SENDER")
+origins = [o.strip() for o in os.getenv('CORS_ORIGINS', 'http://localhost:5000').split(',')]
+CORS(app, resources={r"/api/*": {"origins": origins}})
 
-mail = Mail(app)
+limiter = Limiter(get_remote_address, app=app)
 db = Database()
+
+EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+FIELD_LIMITS = {'name': 100, 'email': 120, 'subject': 150, 'message': 2000}
+
+
+def send_email(name, email, subject, message):
+    """Send mail through Resend's HTTPS API (SMTP is blocked on Render free)."""
+    key = os.getenv('RESEND_API_KEY')
+    to = os.getenv('RECIPIENT_EMAIL')
+    if not key or not to:
+        print('Email not configured')
+        return False
+    try:
+        r = requests.post(
+            'https://api.resend.com/emails',
+            headers={'Authorization': f'Bearer {key}'},
+            json={
+                'from': os.getenv('MAIL_FROM', 'Portfolio <onboarding@resend.dev>'),
+                'to': [to],
+                'reply_to': email,
+                'subject': f'Portfolio Contact: {subject}',
+                'text': f'Name: {name}\nEmail: {email}\n\n{message}',
+            },
+            timeout=10,
+        )
+        if not r.ok:
+            print(f'Resend error: {r.status_code}')
+        return r.ok
+    except requests.RequestException as e:
+        print(f'Email failed: {e}')
+        return False
+
+
+@app.errorhandler(429)
+def too_many(e):
+    return jsonify({'error': 'Too many messages. Please try again later.'}), 429
 
 @app.route('/')
 def home():
@@ -26,58 +86,33 @@ def home():
     return render_template('index.html')
 
 @app.route('/api/contact', methods=['POST'])
+@limiter.limit('5 per 15 minutes')
 def contact():
-    """Handle contact form submissions"""
-    try:
-        data = request.get_json()
-        
-        # Validate required fields
-        required_fields = ['name', 'email', 'subject', 'message']
-        for field in required_fields:
-            if field not in data or not data[field].strip():
-                return jsonify({'error': f'Missing required field: {field}'}), 400
-        
-        name = data['name'].strip()
-        email = data['email'].strip()
-        subject = data['subject'].strip()
-        message = data['message'].strip()
-        
-        # Save to database
-        db.save_contact(name, email, subject, message)
-        
-        # Send email notification
-        try:
-            msg = Message(
-                subject=f'Portfolio Contact: {subject}',
-                recipients=['bhattasandesh148@gmail.com'],  # Your email
-                body=f"""
-New contact form submission:
+    data = request.get_json(silent=True) or {}
 
-Name: {name}
-Email: {email}
-Subject: {subject}
+    # Honeypot: real people never fill this hidden field
+    if data.get('website'):
+        return jsonify({'success': True}), 200
 
-Message:
-{message}
+    clean = {}
+    for field, max_len in FIELD_LIMITS.items():
+        value = data.get(field)
+        if not isinstance(value, str) or not value.strip():
+            return jsonify({'error': f'Please fill in: {field}'}), 400
+        value = value.strip()
+        if len(value) > max_len:
+            return jsonify({'error': f'{field} is too long (max {max_len})'}), 400
+        clean[field] = value
 
----
-Sent from Portfolio Website
-Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
-                """
-            )
-            mail.send(msg)
-        except Exception as e:
-            print(f"Email sending failed: {e}")
-            # Continue even if email fails
-        
-        return jsonify({
-            'success': True,
-            'message': 'Message sent successfully!'
-        }), 200
-        
-    except Exception as e:
-        print(f"Error in contact endpoint: {e}")
-        return jsonify({'error': 'Internal server error'}), 500
+    if not EMAIL_RE.match(clean['email']):
+        return jsonify({'error': 'Please enter a valid email'}), 400
+
+    db.save_contact(clean['name'], clean['email'], clean['subject'], clean['message'])
+
+    if not send_email(clean['name'], clean['email'], clean['subject'], clean['message']):
+        return jsonify({'error': 'Could not send your message. Please email me directly.'}), 502
+
+    return jsonify({'success': True, 'message': 'Message sent successfully!'}), 200
 
 
 @app.route('/api/download-resume', methods=['GET'])

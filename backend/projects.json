@@ -2,14 +2,15 @@
     "projects": [
         {
             "filename": "dog cat classification.jpg",
-            "title": "Dog vs Cat Image Classification",
-            "description": "Deep learning image classification model using Convolutional Neural Networks (CNN) to distinguish between dogs and cats. Built with TensorFlow/Keras, achieving high accuracy through transfer learning and data augmentation techniques. Trained on thousands of labeled images to create a robust binary classifier.",
+            "title": "Dog vs. Cat Image Classification",
+            "description": "A computer vision project that classifies an input image as either a dog or a cat. The project explores image preprocessing and convolutional neural networks (CNNs) for binary image classification using Python and TensorFlow/Keras.",
             "category": "python",
             "tags": [
                 "Python",
-                "Machine Learning",
+                "Computer Vision",
                 "CNN",
                 "TensorFlow",
+                "Keras",
                 "Image Classification"
             ],
             "github": "https://github.com/sandeshbhatta495"
@@ -17,7 +18,7 @@
         {
             "filename": "titanic survial prediction.jpg",
             "title": "Titanic Survival Prediction",
-            "description": "Machine learning classification model predicting passenger survival on the Titanic using various ML algorithms including Random Forest, Logistic Regression, and Decision Trees. Features comprehensive data preprocessing, feature engineering, and model comparison to achieve optimal prediction accuracy.",
+            "description": "A supervised machine learning project that predicts whether a Titanic passenger survived based on passenger information. It explores data cleaning, feature preparation, classification models, and model evaluation using Python and common data science libraries.",
             "category": "python",
             "tags": [
                 "Python",
@@ -31,88 +32,87 @@
         },
         {
             "filename": "salary and job prediction ml.jpg",
-            "title": "Salary and Job Prediction ML",
-            "description": "Advanced machine learning model for predicting salary ranges and job positions based on skills, experience, and education. Implements regression and classification algorithms with feature importance analysis. Helps job seekers understand market trends and expected compensation.",
+            "title": "Salary and Job Prediction",
+            "description": "A machine learning project focused on analysing employment-related data and exploring predictions related to salary or job outcomes. The project provides a practical application of data preprocessing, feature selection, and predictive modelling. The exact prediction targets and models should be described according to the implemented notebook or application.",
             "category": "python",
             "tags": [
                 "Python",
                 "Machine Learning",
+                "Data Analysis",
+                "Predictive Modelling",
                 "Regression",
-                "Classification",
-                "Career Analytics"
+                "Classification"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "weather prediction.jpg",
             "title": "Weather Prediction System",
-            "description": "Machine learning-based weather forecasting system using historical weather data and time series analysis. Implements LSTM neural networks and regression models to predict temperature, humidity, and precipitation. Features data visualization with interactive charts and real-time predictions.",
+            "description": "A data-driven project that uses historical weather information to explore weather prediction. It focuses on preparing time-dependent data, applying predictive models, and presenting results through visualisations. Forecast variables and model types depend on the implementation.",
             "category": "python",
             "tags": [
                 "Python",
                 "Machine Learning",
                 "Time Series",
-                "LSTM",
-                "Weather Forecasting",
-                "Data Visualization"
+                "Weather Data",
+                "Data Visualisation",
+                "Predictive Modelling"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "diwali-sales.jpg",
             "title": "Diwali Sales Data Analysis",
-            "description": "Comprehensive data analysis project examining Diwali festival sales patterns using Python. Leverages Pandas for data manipulation, NumPy for numerical analysis, and Matplotlib/Seaborn for visualization. Provides insights into customer behavior, popular products, and revenue trends during the festive season.",
+            "description": "An exploratory data analysis project using Python to examine Diwali-season sales data. It uses data manipulation and visualisation to investigate customer and product trends, compare purchasing patterns, and communicate insights from the dataset.",
             "category": "python",
             "tags": [
                 "Python",
-                "Data Analysis",
+                "Exploratory Data Analysis",
                 "Pandas",
                 "NumPy",
                 "Matplotlib",
-                "Business Intelligence"
+                "Seaborn"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "web scaping.jpg",
             "title": "Web Scraping Tool",
-            "description": "Automated web scraping application built with Python using BeautifulSoup and Selenium. Extracts structured data from websites, handles dynamic content, and stores information in databases. Features error handling, rate limiting, and data cleaning pipelines for reliable data extraction.",
+            "description": "A Python project for collecting structured information from web pages. It explores web-page parsing and browser-based extraction, with the collected data prepared for further processing or analysis. The specific websites, extraction method, and storage approach should match the implemented scraper.",
             "category": "python",
             "tags": [
                 "Python",
                 "Web Scraping",
                 "BeautifulSoup",
                 "Selenium",
-                "Automation",
-                "Data Mining"
+                "Data Extraction",
+                "Automation"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "ai chatbot.jpg",
             "title": "AI Chatbot Assistant",
-            "description": "Intelligent conversational AI chatbot built with Python and natural language processing. Implements intent recognition, context management, and personalized responses. Uses machine learning models for understanding user queries and providing relevant answers across multiple domains.",
+            "description": "A Python-based conversational chatbot that accepts user messages and generates responses. The project explores natural language processing and conversational interaction. The model or response-generation approach should be identified according to the actual implementation.",
             "category": "python",
             "tags": [
                 "Python",
-                "AI",
+                "Artificial Intelligence",
                 "NLP",
                 "Chatbot",
-                "Machine Learning",
-                "Natural Language Processing"
+                "Conversational AI"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "banking management system.jpg",
             "title": "Banking Management System",
-            "description": "Full-featured banking management system developed in Python with SQLite database. Implements account creation, transactions, balance inquiries, and transaction history. Features secure authentication, data validation, and comprehensive error handling for reliable banking operations.",
+            "description": "A Python application for practising core banking-management operations and record handling. It is intended to organise customer or account information and support the banking functions implemented in the application, such as account management and transaction processing.",
             "category": "python",
             "tags": [
                 "Python",
-                "SQLite",
-                "Database Management",
                 "Banking System",
+                "Database Management",
                 "CRUD Operations"
             ],
             "github": "https://github.com/sandeshbhatta495"
@@ -120,93 +120,89 @@
         {
             "filename": "school-result.jpg",
             "title": "School Result Management System",
-            "description": "Student result management application built with Python for educational institutions. Manages student records, grades, attendance, and generates report cards. Features data persistence with SQLite, user authentication, and automated grade calculation with performance analytics.",
+            "description": "A Python application for organising student academic records and examination results. It focuses on managing student information and handling result-related tasks, with calculations and report generation included where supported by the implementation.",
             "category": "python",
             "tags": [
                 "Python",
-                "Database",
                 "Education",
-                "Management System",
-                "SQLite",
-                "Tikinator"
+                "Result Management",
+                "Student Records",
+                "Database"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "qr code generator.jpg",
             "title": "QR Code Generator",
-            "description": "Python utility application for generating customizable QR codes. Supports various data types including URLs, text, contact information, and WiFi credentials. Features customization options for size, color, and error correction levels. Built with qrcode library and PIL for image processing.",
+            "description": "A Python utility that converts supplied information, such as text or a web address, into a QR code image. It demonstrates QR-code generation and image handling, with additional input types and visual customisation depending on the implemented features.",
             "category": "python",
             "tags": [
                 "Python",
                 "QR Code",
-                "Image Processing",
                 "Utility Tool",
-                "PIL"
+                "Image Processing",
+                "Pillow"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "to do list.jpg",
             "title": "To-Do List Application",
-            "description": "Task management application built with Python featuring add, edit, delete, and mark complete functionality. Implements data persistence with JSON/SQLite storage, priority levels, due dates, and category organization. Clean user interface for efficient task tracking and productivity.",
+            "description": "A task-management application for recording and organising everyday tasks. It provides a simple way to manage a task list, with editing, deletion, completion status, and data storage included where implemented.",
             "category": "python",
             "tags": [
                 "Python",
                 "Task Management",
                 "Productivity",
-                "GUI",
-                "Database"
+                "Application Development"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "sudoku solver.jpg",
-            "title": "Sudoku Solver Algorithm",
-            "description": "Intelligent Sudoku puzzle solver implementing backtracking algorithm in Python. Solves puzzles of varying difficulty levels using constraint satisfaction and recursive techniques. Features puzzle validation, step-by-step solution visualization, and performance optimization for fast solving.",
+            "title": "Sudoku Solver",
+            "description": "A Python program that solves Sudoku puzzles using a recursive backtracking approach. It tests possible values against Sudoku constraints and backtracks when a choice leads to an invalid state.",
             "category": "python",
             "tags": [
                 "Python",
-                "Algorithm",
+                "Algorithms",
                 "Backtracking",
-                "Puzzle Solver",
-                "Recursion"
+                "Recursion",
+                "Problem Solving"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "whatsapp automation.jpg",
-            "title": "WhatsApp Automation Bot",
-            "description": "Automated WhatsApp messaging bot built with Python and Selenium. Schedules messages, sends bulk messages, and automates repetitive communication tasks. Features contact management, message templates, and scheduling capabilities for efficient communication automation.",
+            "title": "WhatsApp Automation",
+            "description": "A Python browser-automation project that interacts with WhatsApp Web to automate selected messaging tasks. Its supported actions depend on the automation script and the current WhatsApp Web interface.",
             "category": "python",
             "tags": [
                 "Python",
                 "Automation",
-                "WhatsApp",
                 "Selenium",
-                "Bot",
-                "Messaging"
+                "Browser Automation",
+                "WhatsApp"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "n8n automation.jpg",
             "title": "n8n Workflow Automation",
-            "description": "Advanced workflow automation project using n8n platform. Creates automated workflows connecting multiple services and APIs. Implements data transformation, conditional logic, and scheduled tasks for business process automation and integration between different platforms.",
+            "description": "A workflow-automation project built with n8n. It connects workflow steps to automate a defined process, using the nodes, services, and conditions configured in the workflow.",
             "category": "web",
             "tags": [
-                "Automation",
                 "n8n",
-                "Workflow",
+                "Workflow Automation",
                 "API Integration",
-                "No-Code"
+                "Process Automation"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "Portfolio website.png",
-            "title": "Portfolio Website",
-            "description": "Modern, responsive portfolio website built with HTML, CSS, JavaScript, and Python Flask backend. Features dynamic project loading, contact form with database integration, resume download tracking, and beautiful UI with smooth animations. Implements RESTful API and SQLite database for data management.",
+            "title": "Personal Portfolio Website",
+            "description": "A personal portfolio website for presenting projects, technical skills, and professional information. The site uses a web interface to organise portfolio content, with project data and backend features provided by the current implementation.",
             "category": "web",
             "tags": [
                 "HTML",
@@ -214,85 +210,95 @@
                 "JavaScript",
                 "Python",
                 "Flask",
-                "Web Development",
-                "Full Stack"
+                "Web Development"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "pygame.jpg",
-            "title": "Pygame Game Development",
-            "description": "Interactive game developed using Python's Pygame library. Features sprite animation, collision detection, score tracking, and sound effects. Demonstrates object-oriented programming principles and game development fundamentals with smooth gameplay and engaging mechanics.",
+            "title": "Python Game Development with Pygame",
+            "description": "A game-development project created with Python and Pygame. It demonstrates the fundamentals of building an interactive 2D game, including a game loop, user input, and the gameplay mechanics implemented in the project.",
             "category": "python",
             "tags": [
                 "Python",
                 "Pygame",
                 "Game Development",
-                "OOP",
-                "Graphics"
+                "2D Graphics"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "akinator game.jpg",
-            "title": "Akinator Game Clone",
-            "description": "Python implementation of the popular Akinator guessing game using decision tree algorithm and machine learning concepts. Features intelligent question selection, character database, and learning capability. Demonstrates AI logic and interactive gameplay with high accuracy predictions.",
+            "title": "Akinator-Style Guessing Game",
+            "description": "A Python guessing game inspired by Akinator. It asks the player a sequence of questions and uses the answers to narrow down possible characters or outcomes. The question-selection and knowledge-storage approach should reflect the actual game logic.",
             "category": "python",
             "tags": [
                 "Python",
-                "Game",
-                "AI",
-                "Decision Tree",
-                "Interactive"
+                "Game Development",
+                "Decision Logic",
+                "Interactive Application"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "smart agriculture.jpg",
-            "title": "Smart Agriculture IoT System",
-            "description": "IoT-based smart agriculture monitoring system using Arduino and sensors. Monitors soil moisture, temperature, humidity, and automates irrigation. Features real-time data collection, remote monitoring capabilities, and automated decision-making for optimal crop management and water conservation.",
+            "title": "Smart Agriculture Monitoring System",
+            "description": "An Arduino-based embedded systems project for monitoring agricultural conditions using sensors. It explores collecting environmental or soil-related readings and using sensor data to support better-informed irrigation and crop-management decisions. Automated irrigation and remote monitoring should be listed only if they are implemented.",
             "category": "hardware",
             "tags": [
-                "IoT",
                 "Arduino",
+                "Embedded Systems",
+                "IoT",
                 "Sensors",
-                "Agriculture",
-                "Automation",
-                "Embedded Systems"
+                "Agriculture"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "breast cancer detection.jpg",
-            "title": "Breast Cancer Detection AI",
-            "description": "Advanced machine learning model for breast cancer detection using medical imaging and diagnostic data. Implements deep learning algorithms to classify tumors as benign or malignant with high accuracy. Features comprehensive data preprocessing, feature extraction from Wisconsin Breast Cancer Dataset, and multiple ML algorithms including SVM, Random Forest, and Neural Networks for early cancer detection and diagnosis support.",
+            "title": "Breast Cancer Classification",
+            "description": "A machine learning classification project using the Wisconsin Breast Cancer Diagnostic dataset to distinguish between benign and malignant cases from diagnostic measurements. It explores data preprocessing, feature analysis, model training, and evaluation. This is an educational dataset-based project, not a clinical diagnostic tool.",
             "category": "python",
             "tags": [
                 "Python",
                 "Machine Learning",
-                "Deep Learning",
-                "Medical AI",
-                "Healthcare",
                 "Classification",
-                "Neural Networks",
-                "SVM"
+                "Scikit-learn",
+                "SVM",
+                "Healthcare Data"
             ],
             "github": "https://github.com/sandeshbhatta495"
         },
         {
             "filename": "heart disease detection.jpg",
-            "title": "Heart Disease Prediction System",
-            "description": "Intelligent heart disease prediction system using machine learning to assess cardiovascular risk. Analyzes patient health metrics including blood pressure, cholesterol levels, ECG results, and lifestyle factors to predict heart disease probability. Implements ensemble learning methods combining Logistic Regression, Decision Trees, and Random Forest for accurate cardiac risk assessment and early intervention support.",
+            "title": "Heart Disease Prediction",
+            "description": "A machine learning project that explores classification of heart-disease outcomes from structured health-related data. It applies data preparation and predictive modelling to examine relationships between input features and the target outcome. It is an educational prediction project and should not be used for medical diagnosis.",
             "category": "python",
             "tags": [
                 "Python",
                 "Machine Learning",
-                "Healthcare",
-                "Medical AI",
                 "Classification",
-                "Predictive Analytics",
-                "Cardiology",
-                "Random Forest"
+                "Healthcare Data",
+                "Predictive Modelling"
+            ],
+            "github": "https://github.com/sandeshbhatta495"
+        },
+        {
+            "filename": "lora livestock gps geofencing.jpg",
+            "title": "LoRa-Integrated GPS Geo-Fencing for Livestock Monitoring",
+            "description": "An embedded systems prototype for monitoring livestock location in remote pasture areas using GPS and long-range LoRa communication. A collar-side Arduino Nano reads GPS coordinates and transmits location data through an SX1278 LoRa module to an ESP8266-based receiver. A local Flutter application displays animal locations and geofence status, with SQLite and offline map support designed for operation without GSM or cloud connectivity. The prototype focuses on local alerts and practical monitoring in areas with limited network coverage.",
+            "category": "hardware",
+            "tags": [
+                "Embedded Systems",
+                "LoRa",
+                "GPS",
+                "Arduino Nano",
+                "ESP8266",
+                "Flutter",
+                "SQLite",
+                "Offline Maps",
+                "Geofencing",
+                "IoT"
             ],
             "github": "https://github.com/sandeshbhatta495"
         }

@@ -1,3 +1,6 @@
+const RENDER_URL = 'https://sandesh-portfolio-n8dg.onrender.com'; // put your real Render URL
+const API_BASE = (location.port === '5000' || location.origin === RENDER_URL) ? '' : RENDER_URL;
+
 // Theme Toggle
 const themeToggle = document.getElementById('themeToggle');
 const html = document.documentElement;
@@ -264,7 +267,7 @@ async function loadProjects() {
         projectsGrid.innerHTML = '<div class="loading-projects">Loading projects...</div>';
 
         // Fetch projects from backend
-        const response = await fetch('/api/projects');
+        const response = await fetch(API_BASE + '/api/projects');
 
         if (!response.ok) {
             throw new Error('Failed to fetch projects');
@@ -399,41 +402,53 @@ const formStatus = document.getElementById('formStatus');
 
 contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    const oldText = btn.textContent;
 
     const formData = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
         subject: document.getElementById('subject').value,
-        message: document.getElementById('message').value
+        message: document.getElementById('message').value,
+        website: document.getElementById('website').value
     };
 
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    formStatus.style.display = 'block';
+    formStatus.textContent = 'Sending... the server may take up to a minute to wake up.';
+    formStatus.className = 'form-status';
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 60000);
+
     try {
-        const response = await fetch('/api/contact', {
+        const response = await fetch(API_BASE + '/api/contact', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(formData)
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData),
+            signal: controller.signal
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
-            formStatus.textContent = 'Message sent successfully! I\'ll get back to you soon.';
+            formStatus.textContent = "Message sent successfully! I'll get back to you soon.";
             formStatus.className = 'form-status success';
             contactForm.reset();
+            setTimeout(() => { formStatus.style.display = 'none'; }, 5000);
         } else {
             formStatus.textContent = data.error || 'Failed to send message. Please try again.';
             formStatus.className = 'form-status error';
         }
     } catch (error) {
-        formStatus.textContent = 'Failed to send message. Please try emailing directly.';
+        formStatus.textContent = 'Could not reach the server. Please try again or email me directly.';
         formStatus.className = 'form-status error';
+    } finally {
+        clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = oldText;
     }
-
-    setTimeout(() => {
-        formStatus.style.display = 'none';
-    }, 5000);
 });
 
 // Resume Download
@@ -443,7 +458,7 @@ downloadResumeBtn.addEventListener('click', async (e) => {
     e.preventDefault();
 
     try {
-        const response = await fetch('/api/download-resume');
+        const response = await fetch(API_BASE + '/api/download-resume');
 
         if (response.ok) {
             const blob = await response.blob();
