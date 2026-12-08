@@ -124,8 +124,9 @@ def get_projects():
         import json
         
         # Adjusted path to point to static/assets/projects
-        projects_dir = os.path.join(os.path.dirname(__file__), 'static', 'assets', 'projects')
-        projects_json_path = os.path.join(os.path.dirname(__file__), 'projects.json')
+        projects_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'assets', 'projects')
+        # projects_json_path = os.path.join(os.path.dirname(__file__), 'projects.json')
+        projects_json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backend', 'projects.json')
         
         if not os.path.exists(projects_dir):
             return jsonify({'error': 'Projects directory not found', 'path': projects_dir}), 404
