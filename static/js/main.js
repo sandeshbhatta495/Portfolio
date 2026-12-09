@@ -23,7 +23,7 @@ function updateThemeIcon(theme) {
     const icon = themeToggle.querySelector('i');
     icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
 }
-
+1
 // Mobile Menu Toggle
 const mobileToggle = document.getElementById('mobileToggle');
 const navMenu = document.getElementById('navMenu');
