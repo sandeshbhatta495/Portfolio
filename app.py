@@ -250,6 +250,12 @@ def get_projects():
         return jsonify({'error': 'Internal server error'}), 500
 
 
+@app.route('/health', methods=['GET'])
+@limiter.exempt
+def keep_alive_health():
+    return 'OK', 200, {'Content-Type': 'text/plain; charset=utf-8'}
+
+
 @app.route('/api/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
